@@ -1,7 +1,7 @@
 package main
 
 import (
-	cobrahelptree "github.com/alexgorbatchev/cobra-help-tree"
+	cobrahelptree "github.com/alexgorbatchev/cobra-help-tree/v4"
 	"github.com/spf13/cobra"
 )
 
@@ -25,7 +25,7 @@ var techCatalog = cobrahelptree.TechCatalog{
 	"mouse-issues device inspect": {
 		Summary:     "Inspect HID report descriptor elements for a pointing device",
 		Description: "Inspect report IDs, element sizes, counts, and logical bounds to see how much motion one report can carry before it saturates.",
-		Args:        "[device]",
+		Args:        []cobrahelptree.ArgSpec{{Name: "[device]", Description: "Device to inspect; omitted uses --device"}},
 	},
 	"mouse-issues cursor": {
 		Summary:     "Capture, stream, record, and analyze cursor movement",
@@ -42,17 +42,17 @@ var techCatalog = cobrahelptree.TechCatalog{
 	"mouse-issues cursor analyze": {
 		Summary:     "Analyze recorded cursor session file and output diagnosis",
 		Description: "Parses an NDJSON recording, reports the devices and firmware versions it came from, computes delta histograms, and outputs diagnoses.",
-		Args:        "<file>",
+		Args:        []cobrahelptree.ArgSpec{{Name: "<file>", Description: "NDJSON recording file"}},
 	},
 	"mouse-issues cursor timeline": {
 		Summary:     "Display second-by-second timeline of event counts and peak deltas",
 		Description: "Parses an NDJSON recording, buckets events into 1-second slices, and shows average deltas, peak values, and spike counts.",
-		Args:        "<file>",
+		Args:        []cobrahelptree.ArgSpec{{Name: "<file>", Description: "NDJSON recording file"}},
 	},
 	"mouse-issues cursor spikes": {
 		Summary:     "Analyze directional distribution and timestamps of delta spikes",
 		Description: "Extracts all pointing events exceeding threshold, groups them by direction (Left, Right, Up, Down), and shows chronological samples.",
-		Args:        "<file>",
+		Args:        []cobrahelptree.ArgSpec{{Name: "<file>", Description: "NDJSON recording file"}},
 	},
 	"mouse-issues cursor diagnose": {
 		Summary:     "Run an automated diagnostic session while moving the trackball",
@@ -65,12 +65,12 @@ var techCatalog = cobrahelptree.TechCatalog{
 	"mouse-issues firmware inspect": {
 		Summary:     "Inspect a UF2 binary header and validate target architecture",
 		Description: "Validates every UF2 block, the target architecture (e.g. RP2040), and payload dimensions, and reports the USB vendor/product ID, firmware version, and USB strings compiled into the image.",
-		Args:        "<file>",
+		Args:        []cobrahelptree.ArgSpec{{Name: "<file>", Description: "UF2 firmware file"}},
 	},
 }
 
 func setupHelp(cmd *cobra.Command) {
-	cobrahelptree.Setup(cmd, cobrahelptree.TreeOptions{
-		TechCatalog: techCatalog,
-	})
+	if err := cobrahelptree.SetupWithOptions(cmd, cobrahelptree.HelpOptions{Catalog: techCatalog}); err != nil {
+		panic(err) // Fixed options are a programmer invariant.
+	}
 }
