@@ -16,6 +16,7 @@ Diagnostics, tooling, and firmware patches for Cyboard Imprint split mechanical 
 - Lint: `just vet` (`cd cli && go vet ./...`)
 - Format: `just fmt` (`cd cli && go fmt ./...`)
 - Check: `just check` (`just vet && just test`)
+- Clean generated build and recording outputs: `just clean` (preserves `.tmp/` and its contents)
 - Live Diagnose: `just diagnose 15s 40` (recipe arguments are positional; `name=value` is passed as a literal string)
 - Live Monitor: `just monitor 40`
 - Offline Analysis: `just analyze trackball.ndjson`
@@ -30,7 +31,7 @@ Diagnostics, tooling, and firmware patches for Cyboard Imprint split mechanical 
 ## Setup
 - macOS 12.0+ with Accessibility permission enabled for the terminal (required for CoreGraphics event taps during live capture).
 - Go 1.26.2+ and `just`.
-- Temporary files must use `.tmp/` within the project root.
+- Temporary files must use a task-owned child of `.tmp/` within the project root. Remove that child after its last consumer, including on failure and cancellation. `just clean` removes build and recording outputs only; never remove another session's scratch or `.tmp/` itself.
 
 ## Conventions
 - Output Formatting: All CLI output must be plain text without emojis or ANSI color codes across all modes.

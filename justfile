@@ -217,9 +217,9 @@ flash half file="firmware/bin/cyboard-imprint-uf2/cyboard_imprint_imprint_number
     echo "       To flash it: unplug USB, disconnect the interconnect cable, and run 'just flash <other half>'."
     echo "       Only connect or disconnect the interconnect cable while USB is unplugged."
 
-# Clean up build binaries and temporary files
+# Clean build and recording outputs while preserving session-owned scratch
 clean:
-    rm -rf bin coverage.out .tmp dist trackball.ndjson *.ndjson
+    rm -rf bin coverage.out dist trackball.ndjson *.ndjson
 
 # Download project dependencies for local development
 setup:

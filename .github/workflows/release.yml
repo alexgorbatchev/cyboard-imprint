@@ -33,6 +33,8 @@ jobs:
         working-directory: cli
         run: go vet ./...
 
+      - uses: extractions/setup-just@v4
+
       - name: Test
         working-directory: cli
         run: go test ./...
