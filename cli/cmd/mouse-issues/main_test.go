@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -102,6 +103,12 @@ func TestDeviceListCommand_HumanAndAgent(t *testing.T) {
 func TestDeviceInspectCommand_Default(t *testing.T) {
 	t.Setenv("AGENT", "0")
 	out, err := executeCommand("device", "inspect")
+	if runtime.GOOS != "darwin" {
+		if err == nil || !strings.Contains(err.Error(), "supported on macOS") {
+			t.Fatalf("device inspect = %q, %v; want unsupported error", out, err)
+		}
+		return
+	}
 	if err != nil {
 		t.Fatalf("device inspect failed: %v", err)
 	}

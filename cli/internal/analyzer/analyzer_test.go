@@ -402,4 +402,3 @@ func TestDetectAnomalies_VelocityLeaps(t *testing.T) {
 		t.Errorf("max cursor leap = %+v, want 200", summary.MaxCursorLeap)
 	}
 }
-

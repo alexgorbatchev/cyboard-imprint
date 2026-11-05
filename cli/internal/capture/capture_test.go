@@ -2,6 +2,8 @@ package capture
 
 import (
 	"context"
+	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -21,6 +23,12 @@ func TestCaptureSession_CreateAndCancel(t *testing.T) {
 	defer cancel()
 
 	err := session.Start(ctx, func(ev analyzer.Event) {})
+	if runtime.GOOS != "darwin" {
+		if err == nil || !strings.Contains(err.Error(), "supported on macOS") {
+			t.Fatalf("session.Start = %v; want unsupported error", err)
+		}
+		return
+	}
 	if err != nil {
 		t.Fatalf("session.Start returned unexpected error: %v", err)
 	}
